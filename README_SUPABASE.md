@@ -23,3 +23,27 @@ El catálogo utiliza TheMealDB. En desarrollo usa la clave de prueba pública 1;
 ## Spoonacular
 
 Configura `SPOONACULAR_API_KEY` en `.env.local` para desarrollo y como variable privada de servidor en producción; nunca la publiques ni uses el prefijo NEXT_PUBLIC. El catálogo consulta Spoonacular desde el servidor, almacena las respuestas temporalmente y puede alcanzar la cuota del plan. El contenido está principalmente en inglés. Los favoritos de TheMealDB se conservan y requieren su configuración anterior para mostrarse. Las etiquetas y nutrientes son orientativos y no sustituyen la revisión de ingredientes y alérgenos.
+
+## Calendario por fecha y hora
+
+La migración remota `20261130145611_calendar_and_private_community_drafts` crea `sg_calendar_entries` con seguridad por usuario. El calendario guarda fecha y hora local por separado; no aplica conversión de zona horaria. Las personas sin sesión usan `sabor-global:calendar:v2` en el navegador. Los datos de invitado y cuenta permanecen separados.
+
+La plantilla semanal anterior (`sg_planner` o `sabor-global:planner:v1`) se conserva. El usuario puede copiarla explícitamente a la semana visible; las comidas se importan sin hora y no se duplican si se repite la operación para la misma semana.
+
+La misma migración crea `sg_community_recipes`, `sg_community_ingredients` y `sg_community_steps` como borradores con RLS, sin permisos para `anon` ni `authenticated`. No hay publicación ni acceso público habilitado. La migración figura en el historial remoto de Supabase; todavía no existe un archivo de migración local en el repositorio.
+
+## Preferencias aplicadas a la búsqueda
+
+En Explorar recetas, «Usar mis preferencias» carga las cocinas y restricciones guardadas en la cuenta o, como invitado, en este navegador. Los filtros se muestran para revisión y solo se aplican al seleccionar «Buscar recetas». Las cocinas compatibles se combinan como alternativas; las preferencias no admitidas se informan. Si el perfil contiene Vegano y Vegetariano se usa Vegano. «Sin frutos secos» activa tanto Tree Nut como Peanut, que el usuario puede ajustar por separado.
+
+Las búsquedas personalizadas se envían mediante POST al servidor y no se guardan en URL ni en la caché de Next.js; los filtros seleccionados se transmiten a Spoonacular. Las etiquetas no garantizan la ausencia de alérgenos ni contaminación cruzada.
+
+## Comentarios en recetas
+
+Las migraciones remotas `20261130152912_recipe_comments` y `20261130153827_recipe_comments_validate_text` crean y validan los comentarios de recetas. Los comentarios son públicos; solo las cuentas autenticadas pueden escribir y modificar o borrar sus propios mensajes. El texto admite hasta 1000 caracteres y el nombre mostrado se guarda al publicar. La moderación y los reportes aún no están implementados. Las migraciones están registradas en Supabase, pero todavía no cuentan con archivos locales en el repositorio.
+
+## Foto de perfil y recetas seguidas
+
+La migración remota `profile_photos_and_followed_recipes` crea `sg_followed_recipes` con acceso exclusivo a su propietario. Las recetas seguidas son independientes de `sg_favorites`; los datos de invitado se guardan por separado en el navegador. Seguir una receta permite encontrarla de nuevo y no genera notificaciones.
+
+El bucket privado `sg-profile-photos` permite únicamente a cada cuenta gestionar su propio archivo `avatar.webp`. Las imágenes se reducen y convierten a WebP en el navegador; se admiten archivos JPG, PNG y WebP de hasta 5 MB. La foto se muestra mediante una URL temporal y se puede eliminar desde el perfil. La migración está registrada en Supabase; todavía no tiene un archivo local.

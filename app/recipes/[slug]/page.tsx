@@ -1,3 +1,5 @@
+import { FollowRecipeButton } from '@/components/recipes/follow-recipe-button'
+import { RecipeComments } from '@/components/recipes/recipe-comments'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, CheckCircle2, Clock3, ChefHat, UsersRound } from 'lucide-react'
@@ -14,5 +16,6 @@ export default async function RecipeDetailPage({ params }: {params:Promise<{slug
     <div className="mt-12 grid gap-8 lg:grid-cols-[.85fr_1.15fr]"><section className="self-start rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-8"><h2 className="text-2xl font-extrabold">Ingredientes</h2><p className="mt-2 text-sm text-[#75685f]">Cantidad de referencia para {recipe.servings} porciones.</p><ul className="mt-6 space-y-4">{recipe.ingredients.map(ingredient => <li key={ingredient} className="flex items-start gap-3 border-b border-[#f4e7e0] pb-4 last:border-0"><CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[#e4742a]"/><span className="text-sm leading-6">{ingredient}</span></li>)}</ul></section><section className="rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-8"><h2 className="text-2xl font-extrabold">Preparación paso a paso</h2><p className="mt-2 text-sm text-[#75685f]">Sigue estos pasos como guía general.</p><ol className="mt-7 space-y-7">{recipe.steps.map((step,index) => <li key={index} className="flex items-start gap-4"><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff0e6] text-sm font-extrabold text-[#b75312]">{index+1}</span><p className="pt-1.5 text-sm leading-7 text-[#48352b]">{step}</p></li>)}</ol></section></div>
     <p className="mt-6 rounded-2xl border border-[#f2d5c3] bg-[#fff1e9] px-5 py-4 text-xs leading-6 text-[#79543e]">Receta de demostración. Verifica temperaturas de cocción, cantidades, restricciones alimentarias y posibles alérgenos antes de prepararla.</p>
     {suggested.length > 0 && <section className="no-print mt-20"><div className="mb-7 flex flex-wrap items-end justify-between gap-4"><h2 className="text-2xl font-extrabold">También podría gustarte</h2><Link href="/recipes" className="text-sm font-bold text-[#b65316] hover:underline">Explorar más</Link></div><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{suggested.map(item => <RecipeCard key={item.slug} recipe={item}/>)}</div></section>}
+    <FollowRecipeButton recipeKey={recipe.slug}/><RecipeComments recipeKey={'demo-'+recipe.slug}/>
   </main></div>
 }

@@ -4,6 +4,7 @@ import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { PageTransition } from '@/components/page-transition'
 import { FavoritesProvider } from '@/lib/favorites'
+import { FollowedProvider } from '@/lib/followed'
 
 export const metadata: Metadata = {
   title: { default: 'Sabor Global | Tu pasaporte culinario', template: '%s | Sabor Global' },
@@ -12,5 +13,5 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="es"><body className="min-h-screen font-sans antialiased"><FavoritesProvider><Header/><PageTransition>{children}</PageTransition><Footer/></FavoritesProvider></body></html>
+  return <html lang="es"><body className="min-h-screen font-sans antialiased"><FavoritesProvider><FollowedProvider><Header/><PageTransition>{children}</PageTransition><Footer/></FollowedProvider></FavoritesProvider></body></html>
 }
