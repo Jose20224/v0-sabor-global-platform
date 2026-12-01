@@ -9,7 +9,7 @@ type Params = Record<string, string | string[] | undefined>
 
 export default async function RecipesPage({ searchParams }: { searchParams: Promise<Params> }) {
   const params = await searchParams
-  const read = (key: string) => typeof params[key] === 'string' ? (params[key] as string).slice(0, 100) : ''
+  const read = (key: string) => typeof params[key] === 'string' ? (params[key] as string).slice(0, key === 'cuisine' ? 500 : 100) : ''
   const filters = {
     q: read('q'),
     type: read('type'),

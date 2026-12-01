@@ -47,3 +47,9 @@ Las migraciones remotas `20261130152912_recipe_comments` y `20261130153827_recip
 La migración remota `profile_photos_and_followed_recipes` crea `sg_followed_recipes` con acceso exclusivo a su propietario. Las recetas seguidas son independientes de `sg_favorites`; los datos de invitado se guardan por separado en el navegador. Seguir una receta permite encontrarla de nuevo y no genera notificaciones.
 
 El bucket privado `sg-profile-photos` permite únicamente a cada cuenta gestionar su propio archivo `avatar.webp`. Las imágenes se reducen y convierten a WebP en el navegador; se admiten archivos JPG, PNG y WebP de hasta 5 MB. La foto se muestra mediante una URL temporal y se puede eliminar desde el perfil. La migración está registrada en Supabase; todavía no tiene un archivo local.
+
+## Preferencias y detalle ampliados
+
+El perfil admite las cocinas disponibles en el catálogo, además de Nicaragüense como preferencia personal sin filtro equivalente. Puede elegirse una dieta y varias intolerancias. Si un perfil anterior contiene varias dietas, se aplica la primera compatible y se informa de las demás; no se borran automáticamente. Las opciones se almacenan en las columnas existentes del perfil y se comparten con el buscador.
+
+El detalle de Spoonacular muestra los nutrientes, tipos de plato y datos de cada paso cuando el proveedor los entrega. Los filtros y valores nutricionales son orientativos; revisa siempre los ingredientes y la receta original.

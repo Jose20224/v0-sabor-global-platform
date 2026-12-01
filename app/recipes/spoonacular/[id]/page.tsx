@@ -138,11 +138,12 @@ export default async function SpoonDetail({
           </span>}
         </div>
 
-        {(typeof recipe.preparationMinutes === 'number' || typeof recipe.cookingMinutes === 'number') && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#75685f]">
-          {typeof recipe.preparationMinutes === 'number' && <span>Preparación: {recipe.preparationMinutes} min</span>}
-          {typeof recipe.cookingMinutes === 'number' && <span>Cocción: {recipe.cookingMinutes} min</span>}
+        {((typeof recipe.preparationMinutes === 'number' && recipe.preparationMinutes >= 0) || (typeof recipe.cookingMinutes === 'number' && recipe.cookingMinutes >= 0)) && <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#75685f]">
+          {typeof recipe.preparationMinutes === 'number' && recipe.preparationMinutes >= 0 && <span>Preparación: {recipe.preparationMinutes} min</span>}
+          {typeof recipe.cookingMinutes === 'number' && recipe.cookingMinutes >= 0 && <span>Cocción: {recipe.cookingMinutes} min</span>}
         </div>}
 
+        {recipe.dishTypes?.length ? <p className="mt-4 text-xs leading-6 text-[#75685f]"><span className="font-bold">Tipo de plato:</span> {recipe.dishTypes.join(', ')} (idioma original)</p> : null}
         {tags.length > 0 && <div className="mt-5 flex flex-wrap gap-2">
           {tags.map(tag => <span key={tag} className="rounded-full bg-[#fff0e6] px-3 py-1.5 text-xs font-bold text-[#a94b11]">{tag}</span>)}
         </div>}
@@ -206,6 +207,8 @@ export default async function SpoonDetail({
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff0e6] text-sm font-extrabold text-[#b65312]">{index + 1}</span>
                 <div className="min-w-0">
                   <p className="text-sm leading-7 text-[#48352b]">{step.step}</p>
+                  {step.ingredients?.length ? <p className="mt-2 text-xs leading-5 text-[#75685f]"><span className="font-bold">Ingredientes de este paso:</span> {step.ingredients.filter(item=>typeof item.name==='string' && item.name.trim()).map(item=>item.name).join(', ')}</p> : null}
+                  {typeof step.length?.number === 'number' && step.length.number > 0 && <p className="mt-2 text-xs text-[#75685f]"><span className="font-bold">Tiempo indicado:</span> {step.length.number} {step.length.unit || ''}</p>}
                   {stepEquipment.length > 0 && <p className="mt-2 text-xs text-[#75685f]">
                     <span className="font-bold">Usa:</span> {stepEquipment.map(item => item.localizedName || item.name).join(', ')}
                   </p>}
