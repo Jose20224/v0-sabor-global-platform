@@ -441,8 +441,8 @@ export function MealPlanner({ initialRecipe = '' }: { initialRecipe?: string }) 
     setForm({ ...empty(date), recipe: option.key })
   }
 
-  return <div>
-    <section className="mb-7 overflow-hidden rounded-[26px] border border-[#ead8cf] bg-gradient-to-br from-white to-[#fff3eb] p-5 sm:p-6">
+  return <div className="planner-workspace">
+    <section className="planner-overview mb-7 overflow-hidden rounded-[26px] border border-[#ead8cf] bg-gradient-to-br from-white to-[#fff3eb] p-5 sm:p-6">
       <div className="flex items-start gap-4">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#e4742a] shadow-sm">
           <CalendarDays size={23}/>
@@ -468,9 +468,9 @@ export function MealPlanner({ initialRecipe = '' }: { initialRecipe?: string }) 
       </div>
     </section>
 
-    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
+    <div className="planner-layout grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_300px]">
       <div className="min-w-0">
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
+    <div className="planner-toolbar mb-5 flex flex-wrap items-center justify-between gap-4">
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className={buttonClass} onClick={() => setWeek(addDays(week, -7))} aria-label="Semana anterior">
           <ChevronLeft size={18}/>
@@ -526,7 +526,7 @@ export function MealPlanner({ initialRecipe = '' }: { initialRecipe?: string }) 
 
     {!loaded
       ? <p role="status" className="py-10 text-center text-sm text-[#75685f]">Cargando calendario…</p>
-      : <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      : <div className="planner-week grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {dates.map(date => {
           const items = entries
             .filter(entry => entry.scheduled_date === date)
@@ -535,7 +535,7 @@ export function MealPlanner({ initialRecipe = '' }: { initialRecipe?: string }) 
 
           return <section
             key={date}
-            className={`min-h-44 rounded-[24px] border p-5 transition ${isToday ? 'border-[#f2a16b] bg-[#fffaf6] shadow-[0_8px_24px_rgba(36,25,19,.055)]' : 'border-[#ead8cf] bg-white'}`}
+            className={`planner-day min-h-44 rounded-[24px] border p-5 transition ${isToday ? 'border-[#f2a16b] bg-[#fffaf6] shadow-[0_8px_24px_rgba(36,25,19,.055)]' : 'border-[#ead8cf] bg-white'}`}
           >
             <div className="flex items-center justify-between gap-2">
               <div>
@@ -606,7 +606,7 @@ export function MealPlanner({ initialRecipe = '' }: { initialRecipe?: string }) 
         })}
       </div>}
 
-    {form && <section ref={formRef} aria-labelledby="calendar-form-title" className="mt-8 scroll-mt-24 rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-8">
+    {form && <section ref={formRef} aria-labelledby="calendar-form-title" className="planner-form mt-8 scroll-mt-24 rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-8">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#fff0e6] text-[#c25712]">
           <Utensils size={19}/>
@@ -676,7 +676,7 @@ export function MealPlanner({ initialRecipe = '' }: { initialRecipe?: string }) 
     </section>}
       </div>
 
-      <aside className="xl:sticky xl:top-6 xl:self-start">
+      <aside className="planner-saved xl:sticky xl:top-6 xl:self-start">
         <section className="rounded-[26px] border border-[#ead8cf] bg-white p-5 shadow-[0_8px_24px_rgba(36,25,19,.045)]">
           <div className="flex items-start justify-between gap-3">
             <div>

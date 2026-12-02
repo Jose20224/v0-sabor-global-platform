@@ -117,12 +117,12 @@ export default async function SpoonDetail({
   ]))
   const ingredients = recipe.extendedIngredients || []
 
-  return <main className="mx-auto max-w-6xl px-5 py-8 sm:px-7">
+  return <main className="recipe-detail recipe-detail-spoon mx-auto max-w-6xl px-5 py-8 sm:px-7">
     <Link href={returnTo} className="inline-flex items-center gap-2 text-sm font-bold text-[#b65316] hover:underline">
       <ArrowLeft size={17}/> Volver al catálogo
     </Link>
 
-    <section className="mt-7 grid items-center gap-7 lg:grid-cols-[1.05fr_.95fr]">
+    <section className="detail-hero mt-7 grid items-center gap-7 lg:grid-cols-[1.05fr_.95fr]">
       <div className="rounded-[30px] border border-[#ead8cf] bg-gradient-to-br from-white to-[#fff3eb] p-6 sm:p-8">
         <p className="text-xs font-extrabold uppercase tracking-[.15em] text-[#bd571a]">
           {recipe.cuisines?.join(' · ') || 'Receta internacional'}
@@ -159,9 +159,10 @@ export default async function SpoonDetail({
       {recipe.image && <img src={recipe.image} alt={recipe.title} className="aspect-[5/4] w-full rounded-[30px] object-cover"/>}
     </section>
 
-    <div className="mt-9 grid items-start gap-6 lg:grid-cols-[.8fr_1.2fr]">
+    <nav className="detail-quicklinks" aria-label="Secciones de la receta"><a href="#ingredientes">Ingredientes</a><a href="#preparacion">Preparación</a><a href="#nutricion">Nutrición</a><Link href={`/planner?recipe=spoonacular-${recipe.id}`}>Planificar receta</Link></nav>
+    <div className="detail-content mt-9 grid items-start gap-6 lg:grid-cols-[.8fr_1.2fr]">
       <div className="space-y-6">
-        <section className="rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-7">
+        <section id="ingredientes" className="detail-panel detail-ingredients rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-7">
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-2xl font-extrabold">Ingredientes</h2>
             {typeof recipe.servings === 'number' && <span className="text-xs text-[#75685f]">{recipe.servings} porciones</span>}
@@ -198,7 +199,7 @@ export default async function SpoonDetail({
       </div>
 
       <div className="space-y-6">
-        <section className="rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-7">
+        <section id="preparacion" className="detail-panel detail-steps rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-7">
           <h2 className="text-2xl font-extrabold">Preparación paso a paso</h2>
           {steps.length > 0 ? <ol className="mt-5 space-y-5">
             {steps.map((step, index) => {
@@ -220,7 +221,7 @@ export default async function SpoonDetail({
           </p>}
         </section>
 
-        <section className="rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-7">
+        <section id="nutricion" className="detail-panel rounded-[26px] border border-[#ead8cf] bg-white p-6 sm:p-7">
           <h2 className="mb-5 text-2xl font-extrabold">Información nutricional</h2>
           <NutritionPanel nutrients={recipe.nutrition?.nutrients || []}/>
         </section>

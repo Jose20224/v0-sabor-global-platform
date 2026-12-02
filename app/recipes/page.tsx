@@ -37,8 +37,8 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
     error = reason instanceof SpoonError ? reason.message : 'No se pudo cargar el catálogo.'
   }
 
-  return <main>
-    <section className="border-b border-[#ead8cf] bg-[#fff0e6]/45">
+  return <main className="recipes-page">
+    <section className="recipes-intro border-b border-[#ead8cf] bg-[#fff0e6]/45">
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-7 lg:px-10">
         <span className="text-xs font-extrabold uppercase tracking-widest text-[#bd571a]">Gastronomía sin fronteras</span>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-6xl">Encuentra tu próxima receta.</h1>
@@ -47,7 +47,7 @@ export default async function RecipesPage({ searchParams }: { searchParams: Prom
         </p>
       </div>
     </section>
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-7 lg:px-10">
+    <div className="recipes-content mx-auto max-w-7xl px-5 py-12 sm:px-7 lg:px-10">
       <CatalogSearch
         key={JSON.stringify({ filters, page, initialIntolerances })}
         initial={filters}
